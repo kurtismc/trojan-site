@@ -1,0 +1,15 @@
+# Local Netlify folder
+.netlify
+
+# Dependencies and generated output
+node_modules/
+dist/
+
+# Local secrets/config
+.env
+.env.*
+!.env.example
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

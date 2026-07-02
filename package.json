@@ -1,0 +1,12 @@
+{
+  "name": "trojan-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "deploy": "node build.js && netlify deploy --prod --dir dist"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0"
+  }
+}
