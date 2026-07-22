@@ -1,0 +1,39 @@
+name: Sync hoops-coach content
+
+on:
+  workflow_dispatch:
+    inputs:
+      hoops_ref:
+        description: "Branch, tag, or SHA from kurtismc/hoops-coach"
+        required: false
+        default: "main"
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout trojan-site
+        uses: actions/checkout@v4
+
+      - name: Checkout hoops-coach
+        uses: actions/checkout@v4
+        with:
+          repository: kurtismc/hoops-coach
+          ref: ${{ inputs.hoops_ref }}
+          path: hoops-coach
+
+      - name: Show synced content summary
+        run: |
+          echo "Synced hoops-coach ref: ${{ inputs.hoops_ref }}"
+          find hoops-coach -maxdepth 2 -type f | sort | head -100
+
+      - name: Upload hoops-coach snapshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoops-coach-snapshot
+          path: hoops-coach
+          retention-days: 7
